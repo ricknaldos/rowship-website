@@ -1,0 +1,224 @@
+@reference "tailwindcss";
+
+// Careers page styles with BEM methodology
+
+.careers {
+  @apply flex w-full flex-col;
+  @apply px-[16px];
+  @apply text-primary-blue;
+  font-family: "Geist", sans-serif;
+  padding-top: 56px;
+  padding-bottom: 56px;
+
+  // Hero Section
+  &__hero {
+    @apply flex w-full flex-col gap-[24px];
+    @apply mb-[64px];
+  }
+
+  &__title {
+    font-size: 40px;
+    @apply leading-[1.2];
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 300;
+
+    @media (min-width: 640px) {
+      font-size: 48px;
+    }
+
+    @media (min-width: 768px) {
+      font-size: 56px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 64px;
+    }
+
+    @media (min-width: 1280px) {
+      font-size: 72px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 18px;
+    @apply leading-[1.5];
+    @apply max-w-[800px];
+    font-weight: 400;
+
+    @media (min-width: 768px) {
+      font-size: 22px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 28px;
+    }
+  }
+
+  // Job Listings Container
+  &__listings {
+    @apply grid w-full;
+    gap: 32px;
+    @apply grid-cols-1;
+    @apply md:grid-cols-2;
+  }
+
+  // Individual Job Card
+  &__job {
+    @apply flex w-full flex-col gap-[24px];
+    @apply border border-primary-blue/20 bg-white p-[32px];
+    @apply transition-all duration-300;
+    border-radius: 0;
+
+    &:hover {
+      @apply border-primary-blue/40 shadow-lg;
+    }
+  }
+
+  &__jobHeader {
+    @apply flex w-full flex-col gap-[12px];
+    @apply pb-[16px];
+  }
+
+  &__jobTitle {
+    font-size: 32px;
+    @apply leading-[1.2];
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 500;
+  }
+
+  &__jobMeta {
+    @apply flex items-center gap-[8px];
+    @apply text-[16px];
+    font-weight: 400;
+    color: rgba(8, 23, 198, 0.7);
+  }
+
+  &__jobMetaItem {
+    @apply inline-block;
+  }
+
+  &__jobMetaSeparator {
+    @apply inline-block;
+  }
+
+  &__jobDescription {
+    font-size: 16px;
+    @apply leading-[1.6];
+    font-weight: 400;
+  }
+
+  &__jobSection {
+    @apply flex w-full flex-col gap-[16px];
+  }
+
+  &__jobSectionTitle {
+    font-size: 16px;
+    @apply font-semibold leading-[1.4];
+  }
+
+  &__jobList {
+    @apply flex flex-col gap-[12px];
+    @apply pl-[20px];
+    list-style-type: disc;
+  }
+
+  &__jobListItem {
+    font-size: 16px;
+    @apply leading-[1.6];
+    font-weight: 400;
+  }
+
+  &__jobButton {
+    @apply flex w-full items-center justify-center;
+    @apply px-[32px] py-[16px];
+    @apply border-2 border-primary-blue;
+    @apply text-primary-blue;
+    @apply transition-all duration-300;
+    @apply mt-[8px];
+    font-family: "Geist", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 0;
+    background-color: transparent;
+    cursor: none;
+
+    &:hover {
+      @apply bg-primary-blue text-white;
+    }
+  }
+
+  // Custom Cursor Element
+  &__customCursor {
+    @apply flex items-center justify-center;
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__cursorCircle {
+    @apply h-6 w-6;
+    display: block;
+  }
+
+  // Tablet responsive adjustments
+  @media (min-width: 768px) {
+    @apply px-[42px];
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    &__hero {
+      @apply mb-[96px];
+    }
+
+    &__job {
+      @apply p-[48px];
+    }
+
+    &__jobMeta {
+      @apply text-[18px];
+    }
+  }
+
+  // Desktop responsive adjustments
+  @media (min-width: 1024px) {
+    @apply px-[164px];
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    &__hero {
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    &__subtitle {
+      @apply max-w-[1000px];
+    }
+
+    &__job {
+      @apply gap-[32px];
+      @apply p-[64px];
+    }
+
+    &__jobHeader {
+      @apply gap-[16px];
+      @apply pb-[24px];
+    }
+
+    &__jobMeta {
+      @apply gap-[12px];
+      @apply text-[20px];
+    }
+
+    &__jobSection {
+      @apply gap-[20px];
+    }
+
+    &__jobList {
+      @apply gap-[16px];
+    }
+  }
+}

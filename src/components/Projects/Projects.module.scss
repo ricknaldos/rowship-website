@@ -1,0 +1,308 @@
+@reference "tailwindcss";
+
+// Projects page styles with BEM methodology (minimalist table layout)
+
+.projects {
+  @apply flex w-full flex-col;
+  @apply px-[16px];
+  @apply text-primary-blue;
+  font-family: "Geist", sans-serif;
+  padding-top: 56px;
+  padding-bottom: 56px;
+
+  // Hero Section
+  &__hero {
+    @apply flex w-full flex-col gap-[16px];
+    margin-bottom: 56px;
+  }
+
+  &__title {
+    font-size: 40px;
+    @apply leading-[1.2];
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 300;
+
+    @media (min-width: 640px) {
+      font-size: 48px;
+    }
+
+    @media (min-width: 768px) {
+      font-size: 56px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 64px;
+    }
+
+    @media (min-width: 1280px) {
+      font-size: 72px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 18px;
+    @apply leading-[1.5];
+    @apply max-w-[800px];
+    font-weight: 400;
+
+    @media (min-width: 768px) {
+      font-size: 22px;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 28px;
+    }
+  }
+
+  // Table Container
+  &__table {
+    @apply flex w-full flex-col;
+    @apply border-t border-primary-blue/20;
+  }
+
+  // Table Header
+  &__tableHeader {
+    @apply grid w-full;
+    grid-template-columns: auto 1fr auto;
+    @apply gap-[16px];
+    @apply md:grid-cols-[2fr_1fr_auto] md:gap-[24px];
+    @apply py-[16px];
+    @apply border-b border-primary-blue/20;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  &__tableHeaderCell {
+    @apply text-[12px] font-medium uppercase tracking-wide;
+    @apply text-primary-blue/60;
+    @apply md:text-[14px];
+
+    &:first-child {
+      @apply text-left;
+    }
+
+    &:nth-child(2) {
+      @apply text-center;
+    }
+
+    &:last-child {
+      @apply text-right;
+      padding-right: 0;
+    }
+  }
+
+  // Table Body
+  &__tableBody {
+    @apply flex w-full flex-col;
+  }
+
+  // Table Row
+  &__tableRow {
+    @apply grid w-full;
+    grid-template-columns: auto 1fr auto;
+    @apply gap-[16px];
+    @apply md:grid-cols-[2fr_1fr_auto] md:gap-[24px];
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
+    @apply border-b border-primary-blue/10;
+    @apply transition-all duration-200;
+    cursor: none;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+      @apply bg-primary-blue;
+
+      .projects__projectCategory,
+      .projects__projectLink {
+        @apply text-white;
+      }
+
+      .projects__projectLogoImage {
+        filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+      }
+    }
+
+    &:last-child {
+      @apply border-b-0;
+    }
+  }
+
+  // Table Cell
+  &__tableCell {
+    @apply flex items-center;
+
+    &:nth-child(2) {
+      @apply justify-center;
+    }
+
+    &:last-child {
+      @apply justify-end;
+    }
+  }
+
+  // Project Name Wrapper (contains logo + name)
+  &__projectNameWrapper {
+    @apply flex items-center gap-[12px];
+  }
+
+  // Project Logo Container
+  &__projectLogo {
+    @apply flex items-center justify-center;
+    @apply w-[64px] h-[64px];
+    @apply flex-shrink-0;
+  }
+
+  // Project Logo Image
+  &__projectLogoImage {
+    @apply w-full h-full object-contain;
+    filter: brightness(0) saturate(100%) invert(12%) sepia(98%) saturate(4791%) hue-rotate(234deg) brightness(96%) contrast(98%);
+  }
+
+  // Project Name
+  &__projectName {
+    @apply text-[18px] font-medium leading-[1.4];
+    @apply text-primary-blue;
+  }
+
+  // Project Category
+  &__projectCategory {
+    @apply text-[16px] leading-[1.4];
+    @apply text-primary-blue/70;
+    @apply text-center;
+    font-weight: 400;
+  }
+
+  // Project Link
+  &__projectLink {
+    @apply text-[16px] leading-[1.4];
+    @apply text-primary-blue;
+    @apply transition-all duration-200;
+    @apply hover:underline hover:text-primary-blue/80;
+    font-weight: 400;
+  }
+
+  // Footer
+  &__footer {
+    @apply flex w-full items-center justify-start;
+    @apply mt-[32px];
+  }
+
+  &__footerText {
+    @apply text-[16px] leading-[1.5];
+    @apply text-primary-blue/60;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  // Custom Cursor Element
+  &__customCursor {
+    @apply flex items-center justify-center;
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__cursorCircle {
+    @apply h-6 w-6;
+    display: block;
+  }
+
+  // Tablet responsive adjustments
+  @media (min-width: 768px) {
+    @apply px-[42px];
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    &__hero {
+      @apply gap-[20px];
+      margin-bottom: 56px;
+    }
+
+    &__tableHeaderCell {
+      @apply text-[16px];
+    }
+
+    &__projectNameWrapper {
+      @apply gap-[16px];
+    }
+
+    &__projectLogo {
+      @apply w-[72px] h-[72px];
+    }
+
+    &__projectName {
+      @apply text-[20px];
+    }
+
+    &__projectCategory {
+      @apply text-[18px];
+    }
+
+    &__projectLink {
+      @apply text-[18px];
+    }
+
+    &__footer {
+      @apply mt-[48px];
+    }
+
+    &__footerText {
+      @apply text-[18px];
+    }
+  }
+
+  // Desktop responsive adjustments
+  @media (min-width: 1024px) {
+    @apply px-[164px];
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    &__hero {
+      gap: 24px;
+      margin-bottom: 56px !important;
+    }
+
+    &__tableHeader {
+      @apply py-[20px];
+    }
+
+    &__tableHeaderCell {
+      @apply text-[18px];
+    }
+
+    &__projectNameWrapper {
+      @apply gap-[20px];
+    }
+
+    &__projectLogo {
+      @apply w-[80px] h-[80px];
+    }
+
+    &__projectName {
+      @apply text-[24px];
+    }
+
+    &__projectCategory {
+      @apply text-[20px];
+    }
+
+    &__projectLink {
+      @apply text-[20px];
+    }
+
+    &__footer {
+      @apply mt-[64px];
+    }
+
+    &__footerText {
+      @apply text-[20px];
+    }
+  }
+}

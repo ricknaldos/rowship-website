@@ -1,0 +1,477 @@
+@reference "tailwindcss";
+
+// Application Modal styles with BEM methodology
+.modal {
+  // Overlay
+  &__overlay {
+    @apply fixed inset-0;
+    @apply flex items-center justify-center;
+    @apply bg-black/60;
+    @apply z-50;
+    @apply p-[16px] md:p-[24px];
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  // Container
+  &__container {
+    @apply relative;
+    @apply w-full max-w-[1200px];
+    @apply max-h-[90vh];
+    @apply bg-white;
+    @apply overflow-hidden;
+    @apply flex;
+    border: 1px solid rgba(8, 23, 198, 0.1);
+    border-radius: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  // Sidebar
+  &__sidebar {
+    @apply hidden md:flex;
+    @apply flex-col;
+    @apply w-[300px];
+    @apply border-r border-primary-blue/10;
+    background-color: #fafafa;
+    flex-shrink: 0;
+  }
+
+  &__sidebarHeader {
+    @apply px-[28px] py-[28px];
+    @apply border-b border-primary-blue/10;
+    background-color: white;
+  }
+
+  &__sidebarTitle {
+    font-size: 13px;
+    @apply uppercase tracking-wider;
+    @apply text-primary-blue/70;
+    font-family: "Geist", sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  &__nav {
+    @apply flex flex-col;
+    @apply overflow-y-auto;
+  }
+
+  &__navItem {
+    @apply flex items-center gap-[14px];
+    @apply px-[28px] py-[18px];
+    @apply text-left;
+    @apply border-b border-primary-blue/5;
+    @apply transition-all duration-250;
+    @apply cursor-pointer;
+    background-color: transparent;
+    border-left: 4px solid transparent;
+    border-right: none;
+    border-top: none;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #0817c6;
+      transform: scaleY(0);
+      transition: transform 0.25s ease-out;
+    }
+
+    &:hover {
+      background-color: white;
+      padding-left: 32px;
+    }
+
+    &--active {
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(8, 23, 198, 0.1);
+
+      &::before {
+        transform: scaleY(1);
+      }
+
+      .modal__navText {
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__navNumber {
+    font-size: 11px;
+    @apply text-primary-blue/50;
+    font-family: "Geist", sans-serif;
+    font-weight: 700;
+    @apply uppercase;
+    min-width: 24px;
+  }
+
+  &__navText {
+    font-size: 15px;
+    @apply text-primary-blue;
+    font-family: "Geist", sans-serif;
+    font-weight: 500;
+    @apply leading-[1.4];
+    transition: font-weight 0.2s ease;
+  }
+
+  // Close Button
+  &__closeButton {
+    @apply absolute top-[24px] right-[24px];
+    @apply flex items-center justify-center;
+    @apply w-10 h-10;
+    @apply cursor-pointer;
+    @apply bg-transparent border-0 p-0;
+    @apply z-10;
+    @apply transition-opacity duration-200;
+
+    &:hover {
+      @apply opacity-70;
+    }
+
+    // X icon using pseudo-elements
+    span {
+      @apply block relative;
+      @apply w-6 h-0.5;
+
+      &::before,
+      &::after {
+        content: '';
+        @apply absolute block;
+        @apply w-6 h-0.5;
+        background-color: #0817c6;
+        @apply transition-all duration-200;
+      }
+
+      &::before {
+        @apply rotate-45;
+      }
+
+      &::after {
+        @apply -rotate-45;
+      }
+    }
+  }
+
+  // Content
+  &__content {
+    @apply flex flex-col;
+    @apply p-[32px] sm:p-[48px];
+    @apply overflow-y-auto;
+    @apply flex-1;
+    font-family: "Geist", sans-serif;
+  }
+
+  // Header
+  &__header {
+    @apply flex flex-col gap-[16px];
+    @apply mb-[40px];
+    @apply pr-[60px]; // Space for close button
+    @apply pb-[24px];
+    @apply border-b border-primary-blue/10;
+  }
+
+  &__title {
+    font-size: 36px;
+    @apply leading-[1.2];
+    @apply text-primary-blue;
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+
+  &__meta {
+    @apply flex items-center gap-[12px];
+    font-size: 15px;
+    @apply text-primary-blue/60;
+    font-weight: 500;
+  }
+
+  // Challenge Section
+  &__challenge {
+    @apply flex flex-col gap-[32px];
+    @apply mb-[40px];
+  }
+
+  &__sectionTitle {
+    font-size: 28px;
+    @apply leading-[1.3];
+    @apply text-primary-blue;
+    font-weight: 600;
+    @apply mb-[16px];
+    font-family: "Funnel Display", sans-serif;
+    letter-spacing: -0.3px;
+  }
+
+  &__section {
+    @apply flex flex-col gap-[16px];
+    @apply p-[20px];
+    background-color: #fafafa;
+    border-left: 3px solid rgba(8, 23, 198, 0.15);
+  }
+
+  &__subsectionTitle {
+    font-size: 17px;
+    @apply leading-[1.4];
+    @apply text-primary-blue;
+    font-weight: 700;
+    @apply uppercase tracking-wide;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    @apply mb-[12px];
+  }
+
+  &__text {
+    font-size: 16px;
+    @apply leading-[1.7];
+    @apply text-primary-blue/80;
+    font-weight: 400;
+    @apply mb-[24px];
+  }
+
+  &__list {
+    @apply flex flex-col gap-[12px];
+    @apply pl-[24px];
+    list-style-type: none;
+  }
+
+  &__listItem {
+    font-size: 16px;
+    @apply leading-[1.7];
+    @apply text-primary-blue/80;
+    font-weight: 400;
+    position: relative;
+    padding-left: 12px;
+
+    &::before {
+      content: '→';
+      position: absolute;
+      left: -12px;
+      color: rgba(8, 23, 198, 0.4);
+      font-weight: 600;
+    }
+  }
+
+  &__link {
+    @apply text-primary-blue;
+    @apply underline;
+    @apply transition-all duration-200;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    font-weight: 500;
+
+    &:hover {
+      @apply text-primary-blue/70;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  // Apply Section (button)
+  &__applySection {
+    @apply flex flex-col items-center;
+    @apply mt-[40px];
+    @apply pt-[40px];
+    @apply border-t border-primary-blue/10;
+  }
+
+  &__applyButton {
+    @apply flex w-full items-center justify-center;
+    @apply px-[40px] py-[18px];
+    @apply border-2 border-primary-blue;
+    @apply text-primary-blue;
+    @apply transition-all duration-300;
+    @apply cursor-pointer;
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    border-radius: 0;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background-color: #0817c6;
+      transition: left 0.35s ease-out;
+      z-index: -1;
+    }
+
+    &:hover {
+      @apply text-white;
+      box-shadow: 0 4px 12px rgba(8, 23, 198, 0.2);
+      transform: translateY(-1px);
+
+      &::before {
+        left: 0;
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // Application Form Section
+  &__formSection {
+    @apply flex flex-col gap-[24px];
+    @apply mt-[32px];
+    @apply pt-[32px];
+    @apply border-t border-primary-blue/20;
+  }
+
+  &__formTitle {
+    font-size: 24px;
+    @apply leading-[1.3];
+    @apply text-primary-blue;
+    font-weight: 600;
+  }
+
+  &__form {
+    @apply flex flex-col gap-[20px];
+  }
+
+  &__formGroup {
+    @apply flex flex-col gap-[8px];
+  }
+
+  &__label {
+    font-size: 14px;
+    @apply text-primary-blue;
+    font-weight: 600;
+    font-family: "Geist", sans-serif;
+  }
+
+  &__input {
+    @apply w-full;
+    @apply px-[16px] py-[12px];
+    @apply border border-primary-blue/30;
+    @apply text-primary-blue;
+    @apply transition-all duration-200;
+    font-size: 16px;
+    font-family: "Geist", sans-serif;
+    border-radius: 0;
+    background-color: white;
+
+    &:focus {
+      @apply outline-none;
+      @apply border-primary-blue;
+    }
+
+    &::placeholder {
+      @apply text-primary-blue/40;
+    }
+  }
+
+  &__textarea {
+    @apply w-full;
+    @apply px-[16px] py-[12px];
+    @apply border border-primary-blue/30;
+    @apply text-primary-blue;
+    @apply transition-all duration-200;
+    font-size: 16px;
+    font-family: "Geist", sans-serif;
+    border-radius: 0;
+    background-color: white;
+    resize: vertical;
+    min-height: 100px;
+
+    &:focus {
+      @apply outline-none;
+      @apply border-primary-blue;
+    }
+
+    &::placeholder {
+      @apply text-primary-blue/40;
+    }
+  }
+
+  &__submitButton {
+    @apply flex w-full items-center justify-center;
+    @apply px-[32px] py-[16px];
+    @apply border-2 border-primary-blue;
+    @apply text-primary-blue;
+    @apply transition-all duration-300;
+    @apply cursor-pointer;
+    font-family: "Geist", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 0;
+    background-color: transparent;
+
+    &:hover:not(:disabled) {
+      @apply bg-primary-blue text-white;
+    }
+
+    &:disabled {
+      @apply opacity-50 cursor-not-allowed;
+    }
+  }
+
+  &__successMessage {
+    @apply flex items-center justify-center;
+    @apply p-[32px];
+    @apply bg-green-50;
+    @apply border border-green-500;
+    border-radius: 0;
+
+    p {
+      font-size: 18px;
+      @apply text-green-700;
+      font-weight: 500;
+      font-family: "Geist", sans-serif;
+    }
+  }
+
+  // Desktop responsive adjustments
+  @media (min-width: 1024px) {
+    &__container {
+      @apply max-w-[900px];
+    }
+
+    &__content {
+      @apply p-[64px];
+    }
+
+    &__closeButton {
+      @apply top-[32px] right-[32px];
+    }
+
+    &__title {
+      font-size: 40px;
+    }
+
+    &__sectionTitle {
+      font-size: 28px;
+    }
+  }
+}

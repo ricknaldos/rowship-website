@@ -1,0 +1,367 @@
+// Header Component Styles
+// Reusable header for all pages
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  gap: 0px;
+  position: relative;
+  z-index: 20;
+
+  // Responsive padding: 16px horizontal on mobile (node 55:410), 56px at xl/2xl
+  padding-left: 16px;
+  padding-right: 16px;
+
+  @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
+
+  // Height: 80px on mobile (node 55:410), auto on desktop
+  height: 80px;
+  @apply md:h-auto;
+
+  &__copyright {
+    position: relative;
+    line-height: 24px;
+    font-weight: 300;
+    color: #0817c6;
+    font-family: var(--font-geist);
+
+    // Mobile (node 55:410): 10px font size, visible on left
+    font-size: 10px;
+
+    // Show on mobile, hide on tablet, show again on desktop
+    display: block;
+
+    @apply sm:text-[11px] xl:text-[12px] 2xl:text-[12px];
+  }
+
+  &__logo {
+    position: absolute;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    @apply sm:right-6 md:right-10 lg:right-12;
+
+    @media (min-width: 1024px) {
+      position: absolute;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+
+    svg {
+      // Mobile (node 55:410): 40px width isotipo
+      width: 40px;
+      height: auto;
+
+      @apply sm:w-14 sm:h-[52px] md:w-16 md:h-[58px] xl:w-[68px] xl:h-[62px] 2xl:w-[68px] 2xl:h-[62px];
+    }
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+
+    // Figma node 55:250 specifies gap-[32px] between nav groups
+    @apply gap-4 sm:gap-6 md:gap-7 xl:gap-[32px] 2xl:gap-[32px];
+    // Figma node 55:250 specifies py-[20px]
+    @apply py-3 sm:py-4 xl:py-[20px] 2xl:py-[20px];
+
+    // Figma node 55:250 specifies width of 688.885px at 1920px
+    width: auto;
+    @apply xl:w-auto 2xl:w-[688.885px];
+
+    // Show navigation on desktop (1024px and above)
+    @media (min-width: 1024px) {
+      display: flex !important;
+    }
+  }
+
+  &__navGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    // Figma node 55:250 nav groups specify gap-[16px]
+    @apply gap-2 sm:gap-3 xl:gap-[16px] 2xl:gap-[16px];
+
+    // Contact section should align to top
+    &:last-child {
+      align-self: flex-start;
+    }
+
+    p {
+      position: relative;
+      line-height: 16px;
+      font-weight: 500;
+      color: #000;
+      text-align: center;
+      font-family: var(--font-geist);
+      cursor: pointer;
+
+      // Figma node 55:250 nav items specify text-[14px]
+      // Ensure minimum touch target size of 44px on mobile
+      @apply text-xs sm:text-sm xl:text-[14px] 2xl:text-[14px];
+      @apply min-h-[44px] flex items-center justify-center md:min-h-0;
+    }
+  }
+
+  &__navItem--active {
+    font-weight: 700 !important;
+  }
+
+  // Mobile menu button (hamburger)
+  &__mobileMenuButton {
+    @apply flex items-center justify-center;
+    @apply cursor-pointer;
+    @apply relative;
+    @apply bg-transparent border-0 p-0;
+
+    // Mobile (node 55:410): 24px icon size
+    width: 24px;
+    height: 24px;
+
+    @apply sm:w-12 sm:h-12;
+
+    // Ensure 44px minimum touch target with padding
+    @apply min-w-[44px] min-h-[44px];
+
+    // Explicitly hide on desktop (1024px and above)
+    @media (min-width: 1024px) {
+      display: none !important;
+    }
+
+    // Hamburger icon styling
+    span {
+      @apply block relative;
+      width: 24px;
+      height: 2px;
+      background-color: #0817c6;
+      @apply transition-all duration-300 ease-in-out;
+
+      &::before,
+      &::after {
+        content: '';
+        @apply absolute block;
+        width: 24px;
+        height: 2px;
+        background-color: #0817c6;
+        @apply transition-all duration-300 ease-in-out;
+      }
+
+      &::before {
+        top: -7px;
+      }
+
+      &::after {
+        top: 7px;
+      }
+    }
+
+    &--open span {
+      background-color: transparent;
+
+      &::before {
+        @apply rotate-45;
+        top: 0;
+      }
+
+      &::after {
+        @apply -rotate-45;
+        top: 0;
+      }
+    }
+  }
+
+  // Mobile menu drawer
+  &__mobileMenu {
+    @apply fixed top-0 right-0 bottom-0;
+    @apply w-full sm:w-80;
+    background-color: #0817c6;
+    @apply shadow-2xl;
+    @apply z-50;
+    @apply lg:hidden;
+
+    // Slide in/out animation
+    @apply transition-transform duration-300 ease-in-out;
+    @apply translate-x-full;
+
+    &--open {
+      @apply translate-x-0;
+    }
+
+    // Prevent body scroll when menu is open
+    &--open ~ body {
+      @apply overflow-hidden;
+    }
+  }
+
+  &__mobileMenuContent {
+    @apply flex flex-col;
+    @apply h-full;
+    @apply p-6;
+    @apply overflow-y-auto;
+  }
+
+  &__mobileMenuHeader {
+    @apply flex items-center justify-between;
+    @apply mb-8 pb-4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+  }
+
+  &__mobileMenuHeaderLeft {
+    color: white;
+    font-size: 10px;
+    line-height: 24px;
+    font-weight: 300;
+    font-family: var(--font-geist);
+  }
+
+  &__mobileMenuLogo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 40px;
+      height: auto;
+    }
+  }
+
+  &__mobileMenuHeaderRight {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__mobileMenuClose {
+    @apply flex items-center justify-center;
+    @apply w-10 h-10;
+    @apply cursor-pointer;
+    @apply bg-transparent border-0 p-0;
+    @apply min-w-[44px] min-h-[44px];
+
+    // X icon using pseudo-elements
+    span {
+      @apply block relative;
+      @apply w-6 h-0.5;
+
+      &::before,
+      &::after {
+        content: '';
+        @apply absolute block;
+        @apply w-6 h-0.5;
+        background-color: white;
+        @apply transition-all duration-200;
+      }
+
+      &::before {
+        @apply rotate-45;
+      }
+
+      &::after {
+        @apply -rotate-45;
+      }
+    }
+  }
+
+  &__mobileNavGroup {
+    @apply mb-6;
+
+    h3 {
+      @apply text-xs font-semibold uppercase tracking-wider mb-3;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: var(--font-geist);
+    }
+  }
+
+  &__mobileNavItem {
+    @apply block py-3 px-4;
+    @apply font-medium;
+    font-size: 56px;
+    color: white;
+    @apply min-h-[44px];
+    @apply flex items-center;
+    @apply rounded-lg;
+    @apply transition-colors duration-200;
+    font-family: var(--font-geist);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &--active {
+      @apply font-bold;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // Mobile Tab Bar Wrapper - Fixed at bottom on mobile only
+  &__tabBarWrapper {
+    @apply fixed bottom-0 left-0 right-0;
+    @apply z-50;
+    @apply bg-white;
+    @apply border-t border-primary-blue/20;
+    @apply lg:hidden;
+    cursor: none;
+  }
+
+  // Mobile Tab Bar
+  &__tabBar {
+    @apply flex items-center justify-around;
+    @apply px-[16px] py-[16px];
+    cursor: none;
+  }
+
+  &__tabBarItem {
+    @apply flex flex-col items-center justify-center;
+    @apply text-[11px] font-normal;
+    @apply text-primary-blue;
+    @apply transition-all duration-200;
+    @apply gap-[8px];
+    @apply px-[8px];
+    font-family: var(--font-geist);
+    cursor: none;
+    text-align: center;
+
+    &:hover {
+      @apply text-primary-blue/70;
+    }
+
+    &--active {
+      @apply font-medium;
+      @apply text-primary-blue;
+    }
+  }
+
+  &__tabBarIcon {
+    @apply flex items-center justify-center;
+    @apply h-[24px] w-[24px];
+
+    svg {
+      @apply w-full h-full;
+    }
+  }
+
+  // Tab Bar Footer - Location text
+  &__tabBarFooter {
+    @apply flex items-center justify-center;
+    @apply px-[16px] py-[12px];
+    @apply border-t border-primary-blue/20;
+    @apply text-[11px] font-normal;
+    @apply text-primary-blue/60;
+    font-family: var(--font-geist);
+    cursor: none;
+  }
+}

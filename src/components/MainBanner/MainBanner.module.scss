@@ -1,0 +1,615 @@
+// MainBanner Component Styles
+// Following BEM methodology with Tailwind CSS utilities
+// Fully responsive from mobile (320px) to 1920px
+// Mobile-first approach using Tailwind breakpoints
+
+.main-banner {
+  // Hero section - matches Figma structure exactly
+  width: 100%;
+  position: relative;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0px;
+
+  // Auto height to adapt to content
+  height: auto;
+  min-height: 100vh;
+
+  // Blue Overlay
+  &__overlay {
+    @apply absolute inset-0;
+    @apply bg-primary-blue;
+    @apply pointer-events-none;
+    z-index: 10;
+    opacity: 0;
+
+    // Ensure overlay covers the entire section at all breakpoints
+    @apply h-full;
+  }
+
+  // Custom Cursor Element
+  &__custom-cursor {
+    @apply pointer-events-none absolute;
+    @apply flex items-center justify-center;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease-out;
+    z-index: 100;
+
+    // Make cursor clickable but hide default cursor
+    pointer-events: auto;
+    cursor: none;
+
+    // Hide custom cursor on mobile and tablet (touch devices)
+    @apply hidden lg:flex;
+
+    &--small {
+      pointer-events: none;
+    }
+  }
+
+  &__cursor-circle {
+    @apply h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 lg:h-[156px] lg:w-[156px];
+    filter: drop-shadow(0 4px 12px rgba(8, 23, 198, 0.3));
+  }
+
+  &__cursor-circle-small {
+    @apply h-6 w-6;
+    display: block;
+  }
+
+  &__cursor-text {
+    @apply absolute text-xs text-white sm:text-sm lg:text-base;
+    @apply font-light whitespace-nowrap;
+    font-family: var(--font-geist);
+    line-height: 1.35;
+  }
+
+  // Header - responsive padding and layout
+  &__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    gap: 0px;
+    position: relative;
+    z-index: 20;
+
+    // Mobile (node 55:410): 16px horizontal padding, 80px height
+    padding-left: 16px;
+    padding-right: 16px;
+    height: 80px;
+
+    @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
+    @apply md:h-auto;
+  }
+
+  &__copyright {
+    position: relative;
+    line-height: 24px;
+    font-weight: 300;
+    color: #0817c6;
+    font-family: var(--font-geist);
+
+    // Mobile (node 55:410): 10px font size, visible on left
+    font-size: 10px;
+    display: block;
+
+    @apply sm:text-[11px] xl:text-[12px] 2xl:text-[12px];
+  }
+
+  &__logo {
+    position: absolute;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    @apply sm:right-6 md:right-10 lg:right-12;
+
+    @media (min-width: 1024px) {
+      position: absolute;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+
+    svg {
+      // Mobile (node 55:410): 40px width isotipo
+      width: 40px;
+      height: auto;
+
+      @apply sm:w-14 sm:h-[52px] md:w-16 md:h-[58px] xl:w-[68px] xl:h-[62px] 2xl:w-[68px] 2xl:h-[62px];
+    }
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+
+    // Figma node 55:250 specifies gap-[32px] between nav groups
+    @apply gap-4 sm:gap-6 md:gap-7 xl:gap-[32px] 2xl:gap-[32px];
+    // Figma node 55:250 specifies py-[20px]
+    @apply py-3 sm:py-4 xl:py-[20px] 2xl:py-[20px];
+
+    // Figma node 55:250 specifies width of 688.885px at 1920px
+    width: auto;
+    @apply xl:w-auto 2xl:w-[688.885px];
+
+    // Show navigation on desktop (1024px and above)
+    @media (min-width: 1024px) {
+      display: flex !important;
+    }
+  }
+
+  &__nav-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    // Figma node 55:250 nav groups specify gap-[16px]
+    @apply gap-2 sm:gap-3 xl:gap-[16px] 2xl:gap-[16px];
+
+    // Contact section should align to top
+    &:last-child {
+      align-self: flex-start;
+    }
+
+    p {
+      position: relative;
+      line-height: 16px;
+      font-weight: 500;
+      color: #000;
+      text-align: center;
+      font-family: var(--font-geist);
+      cursor: pointer;
+
+      // Figma node 55:250 nav items specify text-[14px]
+      // Ensure minimum touch target size of 44px on mobile
+      @apply text-xs sm:text-sm xl:text-[14px] 2xl:text-[14px];
+      @apply min-h-[44px] flex items-center justify-center md:min-h-0;
+    }
+  }
+
+  // Mobile menu button (hamburger)
+  &__mobile-menu-button {
+    @apply flex items-center justify-center;
+    @apply cursor-pointer;
+    @apply relative;
+    @apply bg-transparent border-0 p-0;
+
+    // Mobile (node 55:410): 24px icon size
+    width: 24px;
+    height: 24px;
+
+    @apply sm:w-12 sm:h-12;
+
+    // Ensure 44px minimum touch target
+    @apply min-w-[44px] min-h-[44px];
+
+    // Explicitly hide on desktop (1024px and above)
+    @media (min-width: 1024px) {
+      display: none !important;
+    }
+
+    // Hamburger icon styling
+    span {
+      @apply block relative;
+      width: 24px;
+      height: 2px;
+      background-color: #0817c6;
+      @apply transition-all duration-300 ease-in-out;
+
+      &::before,
+      &::after {
+        content: '';
+        @apply absolute block;
+        width: 24px;
+        height: 2px;
+        background-color: #0817c6;
+        @apply transition-all duration-300 ease-in-out;
+      }
+
+      &::before {
+        top: -7px;
+      }
+
+      &::after {
+        top: 7px;
+      }
+    }
+
+    &--open span {
+      background-color: transparent;
+
+      &::before {
+        @apply rotate-45;
+        top: 0;
+      }
+
+      &::after {
+        @apply -rotate-45;
+        top: 0;
+      }
+    }
+  }
+
+  // Mobile menu drawer
+  &__mobile-menu {
+    @apply fixed top-0 right-0 bottom-0;
+    @apply w-full sm:w-80;
+    background-color: #0817c6;
+    @apply shadow-2xl;
+    @apply z-50;
+    @apply lg:hidden;
+
+    // Slide in/out animation
+    @apply transition-transform duration-300 ease-in-out;
+    @apply translate-x-full;
+
+    &--open {
+      @apply translate-x-0;
+    }
+  }
+
+  &__mobile-menu-content {
+    @apply flex flex-col;
+    @apply h-full;
+    @apply p-6;
+    @apply overflow-y-auto;
+  }
+
+  &__mobile-menu-header {
+    @apply flex items-center justify-between;
+    @apply mb-8 pb-4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+  }
+
+  &__mobile-menu-header-left {
+    color: white;
+    font-size: 10px;
+    line-height: 24px;
+    font-weight: 300;
+    font-family: var(--font-geist);
+  }
+
+  &__mobile-menu-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 40px;
+      height: auto;
+    }
+  }
+
+  &__mobile-menu-header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__mobile-menu-close {
+    @apply flex items-center justify-center;
+    @apply w-10 h-10;
+    @apply cursor-pointer;
+    @apply bg-transparent border-0 p-0;
+    @apply min-w-[44px] min-h-[44px];
+
+    // X icon using pseudo-elements
+    span {
+      @apply block relative;
+      @apply w-6 h-0.5;
+
+      &::before,
+      &::after {
+        content: '';
+        @apply absolute block;
+        @apply w-6 h-0.5;
+        background-color: white;
+        @apply transition-all duration-200;
+      }
+
+      &::before {
+        @apply rotate-45;
+      }
+
+      &::after {
+        @apply -rotate-45;
+      }
+    }
+  }
+
+  &__mobile-nav-group {
+    @apply mb-6;
+
+    h3 {
+      @apply text-xs font-semibold uppercase tracking-wider mb-3;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: var(--font-geist);
+    }
+  }
+
+  &__mobile-nav-item {
+    @apply block py-3 px-4;
+    @apply font-medium;
+    font-size: 56px;
+    color: white;
+    @apply min-h-[44px];
+    @apply flex items-center;
+    @apply rounded-lg;
+    @apply transition-colors duration-200;
+    font-family: var(--font-geist);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &--active {
+      @apply font-bold;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // Mobile Tab Bar Wrapper - Fixed at bottom on mobile only
+  &__tab-bar-wrapper {
+    @apply fixed bottom-0 left-0 right-0;
+    @apply z-50;
+    @apply bg-white;
+    @apply border-t border-primary-blue/20;
+    @apply lg:hidden;
+    cursor: none;
+  }
+
+  // Mobile Tab Bar
+  &__tab-bar {
+    @apply flex items-center justify-around;
+    @apply px-[16px] py-[16px];
+    cursor: none;
+  }
+
+  &__tab-bar-item {
+    @apply flex flex-col items-center justify-center;
+    @apply text-[11px] font-normal;
+    @apply text-primary-blue;
+    @apply transition-all duration-200;
+    @apply gap-[8px];
+    @apply px-[8px];
+    font-family: var(--font-geist);
+    cursor: none;
+    text-align: center;
+
+    &:hover {
+      @apply text-primary-blue/70;
+    }
+
+    &--active {
+      @apply font-medium;
+      @apply text-primary-blue;
+    }
+  }
+
+  &__tab-bar-icon {
+    @apply flex items-center justify-center;
+    @apply h-[24px] w-[24px];
+
+    svg {
+      @apply w-full h-full;
+    }
+  }
+
+  // Tab Bar Footer - Location text
+  &__tab-bar-footer {
+    @apply flex items-center justify-center;
+    @apply px-[16px] py-[12px];
+    @apply border-t border-primary-blue/20;
+    @apply text-[11px] font-normal;
+    @apply text-primary-blue/60;
+    font-family: var(--font-geist);
+    cursor: none;
+  }
+
+  // Content Wrapper - responsive padding (exact Figma measurements)
+  // Node 55:251: px-[156px] py-0
+  &__content-wrapper {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+
+    // Mobile (node 55:367): 12px horizontal padding
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 0;
+    padding-bottom: 0;
+
+    @apply sm:px-6 md:px-12 lg:px-20 xl:px-[156px] 2xl:px-[156px];
+  }
+
+  // Hero Section - responsive padding (exact Figma measurements)
+  &__hero {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px; // Mobile (node 55:367): 16px gap between heading and subtitle
+
+    // Mobile (node 55:367): 12px vertical padding
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    @apply sm:py-5 md:py-6 xl:py-[24px] 2xl:py-[24px];
+  }
+
+  // Hero Heading - responsive font size (exact Figma measurements)
+  &__heading {
+    position: relative;
+    color: #0817c6;
+    font-family: var(--font-funnel-display);
+    font-weight: 300;
+
+    // Mobile (node 55:368): 40px font size, line-height 1.2
+    font-size: 40px;
+    line-height: 1.2;
+
+    width: 100%;
+
+    @apply sm:text-2xl md:text-3xl lg:text-4xl xl:text-[64px] 2xl:text-[64px];
+    @apply xl:w-auto 2xl:w-[1101px];
+
+    // CRITICAL: Line-height should remain 1.2 across ALL breakpoints
+    @apply sm:leading-[1.2] md:leading-[1.2] lg:leading-[1.2] xl:leading-[1.2];
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  // Subtitle Wrapper
+  &__subtitle-wrapper {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  // Subtitle - responsive font size (exact Figma measurements)
+  &__subtitle {
+    align-self: stretch;
+    position: relative;
+    font-family: var(--font-geist);
+    color: #0817c6;
+
+    // Mobile (node 55:369): 16px font size, line-height 1.35
+    font-size: 16px;
+    line-height: 1.35;
+
+    @apply sm:text-sm md:text-base lg:text-lg xl:text-[20px] 2xl:text-[20px];
+  }
+
+  // KPIs Section - no padding here, handled by KPIs component
+  &__kpis {
+    align-self: stretch;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  // Partners Section - no padding here, handled by Partners component
+  &__partners {
+    align-self: stretch;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  // Footer - responsive width and padding (exact Figma measurements)
+  &__footer {
+    width: 100%;
+    backdrop-filter: blur(5px);
+    background-color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    // Mobile (node 55:386): 80px height
+    height: 80px;
+
+    @apply sm:h-20 lg:h-20 xl:h-[88px] 2xl:h-[88px];
+  }
+
+  &__footer-content {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0px;
+
+    // Mobile (node 55:386): 16px horizontal padding
+    padding-left: 16px;
+    padding-right: 16px;
+
+    @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
+
+    // Horizontal layout at all breakpoints
+    flex-direction: row;
+  }
+
+  &__footer-text {
+    position: relative;
+    line-height: 24px;
+    font-weight: 300;
+    color: #0817c6;
+    font-family: var(--font-geist);
+
+    // Mobile (node 55:386-389): 10px font size
+    font-size: 10px;
+
+    @apply sm:text-sm xl:text-[14px] 2xl:text-[14px];
+
+    // First child: left aligned, second child: right aligned
+    &:first-child {
+      text-align: left;
+    }
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+}
+
+// Keyframe Animations
+
+// Boat sailing animation - smooth navigation to the left
+@keyframes boatSail {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(-15px, -10px) scale(1.02);
+  }
+  50% {
+    transform: translate(-30px, -5px) scale(1.05);
+  }
+  75% {
+    transform: translate(-20px, -8px) scale(1.02);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+// Boat rocking animation - gentle tilting effect
+@keyframes boatRock {
+  0% {
+    transform: rotate(134.171deg);
+  }
+  25% {
+    transform: rotate(132deg);
+  }
+  50% {
+    transform: rotate(134.171deg);
+  }
+  75% {
+    transform: rotate(136deg);
+  }
+  100% {
+    transform: rotate(134.171deg);
+  }
+}

@@ -1,0 +1,136 @@
+@reference "tailwindcss";
+
+.terms {
+  @apply flex w-full flex-col;
+  @apply px-[16px];
+  @apply py-[80px];
+  @apply text-primary-blue;
+  font-family: "Geist", sans-serif;
+  min-height: 100vh;
+
+  @media (min-width: 768px) {
+    @apply px-[42px];
+    @apply py-[100px];
+  }
+
+  @media (min-width: 1024px) {
+    @apply px-[164px];
+    @apply py-[120px];
+  }
+
+  &__container {
+    @apply flex w-full flex-col;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: 48px;
+    @apply leading-[1.2];
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 300;
+    @apply mb-[40px];
+
+    @media (min-width: 768px) {
+      font-size: 64px;
+      @apply mb-[48px];
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 72px;
+      @apply mb-[56px];
+    }
+  }
+
+  &__content {
+    @apply flex w-full flex-col gap-[32px];
+  }
+
+  &__intro {
+    @apply text-[16px] leading-[1.6];
+    font-weight: 400;
+    @apply text-primary-blue;
+
+    @media (min-width: 768px) {
+      @apply text-[18px];
+    }
+
+    @media (min-width: 1024px) {
+      @apply text-[20px];
+    }
+  }
+
+  &__section {
+    @apply flex w-full flex-col gap-[16px];
+    @apply pt-[24px];
+    @apply border-t border-primary-blue/20;
+
+    @media (min-width: 768px) {
+      @apply pt-[32px];
+      @apply gap-[20px];
+    }
+  }
+
+  &__sectionTitle {
+    @apply text-[24px] leading-[1.3];
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    @apply text-primary-blue;
+
+    @media (min-width: 768px) {
+      @apply text-[28px];
+    }
+
+    @media (min-width: 1024px) {
+      @apply text-[32px];
+    }
+  }
+
+  &__text {
+    @apply text-[14px] leading-[1.6];
+    font-weight: 400;
+    @apply text-primary-blue/80;
+
+    @media (min-width: 768px) {
+      @apply text-[16px];
+    }
+
+    @media (min-width: 1024px) {
+      @apply text-[18px];
+    }
+  }
+
+  &__list {
+    @apply flex flex-col gap-[12px];
+    @apply pl-[24px];
+    list-style-type: disc;
+
+    li {
+      @apply text-[14px] leading-[1.6];
+      font-weight: 400;
+      @apply text-primary-blue/80;
+
+      @media (min-width: 768px) {
+        @apply text-[16px];
+      }
+
+      @media (min-width: 1024px) {
+        @apply text-[18px];
+      }
+    }
+  }
+
+  &__copyright {
+    @apply text-[14px] leading-[1.6];
+    font-weight: 500;
+    @apply text-primary-blue;
+    @apply mt-[40px];
+    @apply pt-[24px];
+    @apply border-t border-primary-blue/20;
+
+    @media (min-width: 768px) {
+      @apply text-[16px];
+      @apply mt-[48px];
+    }
+  }
+}

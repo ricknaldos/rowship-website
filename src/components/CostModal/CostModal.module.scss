@@ -1,0 +1,187 @@
+// CostModal component styles with BEM methodology
+
+.cost-modal {
+  // Fixed positioning to cover entire viewport
+  @apply fixed top-0 left-0 right-0 bottom-0;
+  @apply z-[1000];
+  @apply invisible opacity-0;
+  @apply transition-all duration-300 ease-in-out;
+  cursor: none;
+
+  // When modal is open
+  &--open {
+    @apply visible opacity-100;
+  }
+
+  &__overlay {
+    // Semi-transparent dark backdrop
+    @apply absolute top-0 left-0 right-0 bottom-0;
+    background-color: rgba(192, 192, 192, 0.5);
+    cursor: none;
+  }
+
+  &__container {
+    // Center modal content
+    @apply absolute top-1/2 left-1/2;
+    @apply -translate-x-1/2 -translate-y-1/2;
+    @apply w-full;
+    @apply px-4;
+    max-width: 800px;
+    cursor: none;
+
+    @media (min-width: 640px) {
+      @apply px-6;
+    }
+
+    @media (min-width: 768px) {
+      @apply px-8;
+    }
+  }
+
+  &__content {
+    // Modal box styling
+    @apply relative;
+    @apply bg-white;
+    border-radius: 0;
+    @apply shadow-2xl;
+    @apply transform transition-all duration-300;
+    @apply flex flex-col items-start;
+    @apply gap-8;
+    cursor: none;
+
+    // Padding
+    padding: 64px;
+
+    @media (max-width: 768px) {
+      padding: 48px;
+      @apply gap-6;
+    }
+
+    @media (max-width: 640px) {
+      padding: 32px;
+      @apply gap-5;
+    }
+
+    // Animation when modal opens
+    .cost-modal--open & {
+      @apply scale-100;
+      animation: modalSlideIn 0.3s ease-out;
+    }
+  }
+
+  &__close {
+    // Close button in top right corner
+    @apply absolute;
+    top: 32px;
+    right: 32px;
+    @apply w-10 h-10;
+    @apply flex items-center justify-center;
+    @apply rounded-full;
+    @apply bg-transparent;
+    color: #999999;
+    @apply transition-all duration-200;
+    @apply hover:text-primary-blue;
+    @apply focus:outline-none;
+    cursor: none;
+
+    @media (max-width: 640px) {
+      top: 24px;
+      right: 24px;
+      @apply w-8 h-8;
+    }
+
+    svg {
+      @apply w-6 h-6;
+
+      @media (max-width: 640px) {
+        @apply w-5 h-5;
+      }
+    }
+  }
+
+  &__message {
+    // Main message text
+    @apply text-primary-blue;
+    line-height: 1.35;
+    font-family: var(--font-geist);
+    font-weight: 400;
+    font-size: 40px;
+    @apply pr-12;
+    cursor: none;
+
+    @media (max-width: 1024px) {
+      font-size: 32px;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 28px;
+      @apply pr-8;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 22px;
+      @apply pr-6;
+    }
+  }
+
+  &__cta {
+    // Call to action button with icon - matching Careers button style
+    @apply inline-flex items-center justify-center gap-3;
+    @apply px-[32px] py-[16px];
+    @apply border-2 border-primary-blue;
+    @apply text-primary-blue;
+    @apply transition-all duration-300;
+    font-family: var(--font-geist);
+    font-weight: 500;
+    font-size: 18px;
+    border-radius: 0;
+    background-color: transparent;
+    cursor: none;
+
+    &:hover {
+      @apply bg-primary-blue text-white;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 16px;
+    }
+  }
+
+  &__cta-icon {
+    @apply w-5 h-5;
+    @apply transition-transform duration-300;
+
+    .cost-modal__cta:hover & {
+      @apply translate-x-1;
+    }
+  }
+
+  // Custom Cursor Element
+  &__customCursor {
+    @apply flex items-center justify-center;
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__cursorCircle {
+    @apply h-6 w-6;
+    display: block;
+  }
+}
+
+// Modal slide-in animation
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

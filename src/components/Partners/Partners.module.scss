@@ -1,0 +1,93 @@
+// Partners Section
+// Matching Figma node 55:343 (Built by the team that worked on)
+// Fully responsive from mobile (320px) to 1920px
+.partners {
+  // Mobile-first responsive layout
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  flex-shrink: 0;
+
+  // No horizontal padding - handled by parent
+  padding-left: 0;
+  padding-right: 0;
+
+  // Mobile (node 55:380): 16px vertical padding
+  padding-top: 16px;
+  padding-bottom: 16px;
+
+  @apply sm:py-6 md:py-7 xl:py-[32px] 2xl:py-[32px];
+
+  // Mobile (node 55:380): 16px gap between title and logos
+  gap: 16px;
+
+  @apply sm:gap-4 xl:gap-[16px] 2xl:gap-[16px];
+
+  &__title {
+    // Mobile (node 55:381): Funnel Display Regular, 16px font size, line-height 1.35
+    color: #0817c6;
+    font-weight: 400;
+    font-family: var(--font-funnel-display);
+
+    // Mobile: 16px font size, line-height 1.35
+    font-size: 16px;
+    line-height: 1.35;
+
+    // Full width, left aligned
+    width: 100%;
+    text-align: left;
+
+    @apply sm:text-sm md:text-base xl:text-[16px] 2xl:text-[16px];
+  }
+
+  &__logosContainer {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+
+    // Mobile (node 55:382-385): flex layout, no wrap, gap-[16px]
+    flex-wrap: nowrap;
+
+    // Mobile: 16px gap between logos
+    gap: 16px;
+
+    @apply sm:gap-6 md:gap-8 lg:gap-10 xl:gap-[56px] 2xl:gap-[56px];
+
+    // Start-aligned on mobile
+    justify-content: flex-start;
+  }
+
+  &__logoContainer {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Mobile (node 55:382-385): logos should be equal width (flex: 1) with aspect ratios
+    flex: 1;
+    height: auto;
+
+    @apply sm:flex-none sm:h-12 md:h-14 lg:h-16 xl:h-[72px] 2xl:h-[72px];
+  }
+
+  &__logo {
+    object-fit: contain;
+
+    // Mobile: logos scale proportionally within flex: 1 container
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+
+    @apply sm:h-full sm:w-auto;
+
+    filter: grayscale(100%);
+    opacity: 0.6;
+
+    // Add smooth transition for hover effects (if needed later)
+    transition: all 0.3s;
+  }
+}

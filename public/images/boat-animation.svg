@@ -1,0 +1,50 @@
+<svg width="175" height="140" viewBox="0 0 175 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Rowing boat illustration - simplified design -->
+
+  <!-- Boat hull -->
+  <path d="M20 100 Q10 110, 20 120 L155 120 Q165 110, 155 100 Z" fill="#0817c6" opacity="0.8"/>
+
+  <!-- Boat deck -->
+  <ellipse cx="87.5" cy="100" rx="65" ry="8" fill="#0817c6" opacity="0.6"/>
+
+  <!-- Oars - left side -->
+  <g opacity="0.9">
+    <line x1="40" y1="100" x2="5" y2="75" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="5" cy="75" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+    <line x1="55" y1="100" x2="20" y2="70" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="20" cy="70" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+    <line x1="70" y1="100" x2="35" y2="65" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="35" cy="65" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+  </g>
+
+  <!-- Oars - right side -->
+  <g opacity="0.9">
+    <line x1="105" y1="100" x2="140" y2="65" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="140" cy="65" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+    <line x1="120" y1="100" x2="155" y2="70" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="155" cy="70" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+    <line x1="135" y1="100" x2="170" y2="75" stroke="#0817c6" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="170" cy="75" rx="8" ry="4" fill="#0817c6" opacity="0.7"/>
+  </g>
+
+  <!-- Rowing crew silhouettes -->
+  <g opacity="0.8">
+    <ellipse cx="50" cy="95" rx="6" ry="8" fill="#0817c6"/>
+    <circle cx="50" cy="85" r="5" fill="#0817c6"/>
+
+    <ellipse cx="75" cy="95" rx="6" ry="8" fill="#0817c6"/>
+    <circle cx="75" cy="85" r="5" fill="#0817c6"/>
+
+    <ellipse cx="100" cy="95" rx="6" ry="8" fill="#0817c6"/>
+    <circle cx="100" cy="85" r="5" fill="#0817c6"/>
+
+    <ellipse cx="125" cy="95" rx="6" ry="8" fill="#0817c6"/>
+    <circle cx="125" cy="85" r="5" fill="#0817c6"/>
+  </g>
+
+  <!-- Water splashes -->
+  <g opacity="0.4">
+    <path d="M15 125 Q10 130, 15 135" stroke="#0817c6" stroke-width="2" fill="none"/>
+    <path d="M160 125 Q165 130, 160 135" stroke="#0817c6" stroke-width="2" fill="none"/>
+  </g>
+</svg>

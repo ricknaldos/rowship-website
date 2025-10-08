@@ -1,0 +1,109 @@
+// Footer Section
+.footer {
+  @apply bg-primary-blue flex flex-col items-start gap-[32px];
+  @apply w-full;
+
+  &__container {
+    @apply flex w-full flex-col items-start rounded-[50px] backdrop-blur-2xl;
+  }
+
+  &__ctaSection {
+    @apply border-b border-white/20;
+    @apply flex w-full items-center gap-[24px];
+    @apply px-8 py-12 lg:px-12 lg:py-16 xl:px-14 xl:py-18 2xl:px-[56px] 2xl:py-[72px];
+    @apply flex-col lg:flex-row;
+  }
+
+  &__cta {
+    @apply flex flex-col items-start justify-end gap-[56px] backdrop-blur-2xl;
+    @apply flex-1 rounded-[40px];
+    @apply w-full;
+  }
+
+  &__ctaText {
+    @apply flex w-full flex-col items-start justify-center gap-[16px];
+  }
+
+  &__ctaIcon {
+    @apply h-[94px] w-[94px];
+  }
+
+  &__ctaTitle {
+    @apply text-2xl lg:text-[28px] xl:text-[30px] 2xl:text-[32px];
+    @apply leading-[1.35] font-semibold text-white;
+    width: min-content;
+    min-width: 100%;
+  }
+
+  &__ctaSubtitle {
+    @apply text-[16px] leading-[1.35] font-light text-white;
+    font-family: var(--font-geist);
+    width: min-content;
+    min-width: 100%;
+  }
+
+  &__ctaButton {
+    @apply flex h-[56px] items-center justify-center gap-[12px] bg-white;
+    @apply rounded-full px-[32px] py-[16px];
+    @apply text-primary-blue text-center text-[16px] leading-[16px] font-bold;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/90;
+    font-family: var(--font-geist);
+    white-space: nowrap;
+  }
+
+  &__nav {
+    @apply flex flex-wrap items-center justify-center gap-[56px];
+    @apply text-center text-[24px] leading-[16px] font-medium text-white;
+    @apply flex-1 lg:max-w-[284px];
+    font-family: var(--font-geist);
+  }
+
+  &__navLink {
+    @apply text-[24px] text-white transition-opacity duration-200;
+    @apply hover:opacity-80;
+    white-space: nowrap;
+  }
+
+  &__bottom {
+    @apply flex w-full items-center justify-between;
+    @apply px-8 py-6 lg:px-12 lg:py-7 xl:px-14 xl:py-7 2xl:px-[56px] 2xl:py-[28px];
+    @apply text-sm lg:text-[15px] xl:text-[16px] 2xl:text-[16px];
+    @apply leading-[24px] text-[#fcfdff];
+    @apply flex-col gap-4 lg:flex-row lg:gap-0;
+    font-family: var(--font-geist);
+  }
+
+  &__bottomLeft {
+    @apply flex flex-1 items-start gap-[16px];
+    white-space: nowrap;
+  }
+
+  &__bottomLink {
+    @apply font-light transition-opacity duration-200;
+    @apply hover:opacity-80;
+  }
+
+  &__bottomDot {
+    @apply text-[20px] font-bold;
+    font-family: "Inter", sans-serif;
+  }
+
+  &__bottomCenter {
+    @apply flex-1 text-center font-light;
+  }
+
+  &__bottomRight {
+    @apply flex-1 text-right font-light;
+    @apply transition-opacity duration-200;
+    @apply hover:opacity-80;
+  }
+
+  &__logo {
+    @apply relative h-[229px] w-full overflow-hidden;
+  }
+
+  &__logoImage {
+    @apply h-auto w-full object-cover;
+  }
+}

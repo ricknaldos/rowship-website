@@ -1,0 +1,192 @@
+// Navigation component styles with BEM methodology
+
+.navigation {
+  // Absolute positioning initially, fixed when scrolled
+  @apply absolute right-0 left-0;
+  @apply w-full;
+  z-index: 100;
+  top: 0;
+
+  // Initial state: semi-transparent background with backdrop blur
+  @apply bg-white/50;
+  @apply backdrop-blur-[5px];
+
+  // Smooth transition between states
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, opacity 0.3s ease-in-out;
+
+  &__container {
+    // Container layout: space between left and right sections
+    @apply flex items-center justify-between;
+    @apply px-4 py-0;
+    @apply sm:px-8 md:px-12 lg:px-14 xl:px-14;
+    @apply w-full max-w-full;
+    @apply relative;
+  }
+
+  &__left {
+    @apply flex items-center;
+    @apply min-w-0;
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  &__copyright {
+    // Copyright text styling (initial state)
+    @apply font-light;
+    @apply text-xs text-primary-blue;
+    @apply leading-6;
+    @apply whitespace-nowrap;
+    @apply opacity-100 transition-opacity duration-300;
+    font-family: var(--font-geist);
+  }
+
+  &__bookCall {
+    // Book a call button styling (scrolled state)
+    @apply font-medium;
+    @apply text-base text-black;
+    @apply leading-4;
+    @apply transition-opacity duration-200;
+    @apply cursor-pointer;
+    @apply whitespace-nowrap;
+    font-family: "Poppins", sans-serif;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  &__logo {
+    // Logo container (only visible when scrolled)
+    @apply absolute top-1/2 left-1/2;
+    @apply -translate-x-1/2 -translate-y-1/2;
+    @apply opacity-0;
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  &__logo-svg {
+    @apply block;
+    width: 60px;
+    height: 60px;
+  }
+
+  &__right {
+    @apply flex items-center justify-end;
+  }
+
+  &__links {
+    @apply flex items-center gap-8;
+    @apply py-[29px] xl:py-4 2xl:py-[29px];
+    @apply transition-all duration-300;
+  }
+
+  &__link-group {
+    @apply flex flex-col items-start justify-center gap-4;
+  }
+
+  &__link {
+    // Navigation link styling
+    @apply font-medium;
+    @apply text-base text-black;
+    @apply text-center leading-4;
+    @apply whitespace-nowrap;
+    @apply cursor-pointer;
+    @apply transition-all duration-200;
+    @apply hover:opacity-70;
+    font-family: "Poppins", sans-serif;
+    background: none;
+    border: none;
+
+    // Active state - bold text for current page
+    &--active {
+      @apply font-bold;
+    }
+  }
+
+  // Scrolled state modifications
+  &--scrolled {
+    // Fixed positioning when scrolled with slide down animation
+    @apply fixed;
+    animation: slideDown 0.5s ease-out forwards;
+
+    // More prominent background when scrolled
+    @apply bg-white/90;
+    @apply shadow-sm;
+
+    .navigation__copyright {
+      @apply opacity-0;
+    }
+
+    .navigation__logo {
+      @apply opacity-100;
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    &__container {
+      @apply px-4;
+    }
+
+    &__links {
+      @apply gap-4;
+    }
+
+    &__link-group {
+      @apply gap-3;
+    }
+
+    &__bookCall {
+      @apply px-4 py-3 text-sm;
+    }
+
+    &__logo {
+      @apply hidden; // Hide logo on mobile for better spacing
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__container {
+      @apply px-3;
+    }
+
+    &__copyright {
+      @apply text-[10px];
+    }
+
+    &__links {
+      @apply gap-3;
+    }
+
+    &__link {
+      @apply text-xs;
+    }
+
+    &--scrolled {
+      .navigation__link {
+        @apply text-sm;
+      }
+    }
+  }
+}
+
+// Slide down animation (when becoming fixed)
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Slide up animation (when going back to absolute)
+@keyframes slideUp {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

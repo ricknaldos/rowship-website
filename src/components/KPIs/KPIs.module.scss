@@ -1,0 +1,95 @@
+// KPIs Component Styles
+// Matching Figma node 54:277 (1440px) and 55:255 (1920px)
+// Fully responsive from mobile (320px) to 1920px
+.kpis {
+  // Mobile-first responsive design
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  flex-shrink: 0;
+
+  // No horizontal padding - handled by parent
+  padding-left: 0;
+  padding-right: 0;
+
+  // Mobile (node 55:370): 12px vertical padding
+  padding-top: 12px;
+  padding-bottom: 12px;
+
+  @apply sm:py-5 md:py-6 xl:py-[24px] 2xl:py-[24px];
+
+  // Mobile: flex-wrap with gap-[12px], centered
+  flex-wrap: wrap;
+  gap: 12px;
+
+  @apply sm:flex-nowrap sm:gap-4;
+  @apply md:gap-6;
+  @apply lg:gap-8;
+  @apply xl:gap-0 xl:justify-between;
+  @apply 2xl:gap-0 2xl:justify-between;
+
+  &__item {
+    // Mobile (node 55:370-379): flex-col with gap-[4px], items centered
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    // Mobile (node 55:370-379): 4px gap between value and label
+    gap: 4px;
+
+    @apply sm:gap-2 md:gap-3 xl:gap-[12px] 2xl:gap-[12px];
+
+    // Mobile: auto width, centered alignment, nowrap
+    width: auto;
+    align-items: center;
+
+    @apply sm:flex-1;
+    @apply xl:items-start xl:flex-none;
+
+    // NO borders on mobile - items wrap naturally
+  }
+
+  &__value {
+    // Mobile (node 55:370-379): Funnel Display Bold, 32px font size, line-height 1.3
+    font-weight: 700;
+    color: #0817c6;
+    white-space: nowrap;
+    font-family: var(--font-funnel-display);
+
+    // Mobile: 32px font size, line-height 1.3, centered
+    font-size: 32px;
+    line-height: 1.3;
+    text-align: center;
+
+    @apply sm:text-3xl;
+    @apply md:text-4xl;
+    @apply lg:text-5xl;
+    @apply xl:text-[48px] xl:leading-[1.3] xl:text-left;
+    @apply 2xl:text-[48px] 2xl:leading-[1.3];
+
+    // Add subtle animation on scroll-in (already implemented in component)
+    transition: all 0.5s ease-out;
+  }
+
+  &__label {
+    // Mobile (node 55:370-379): Geist Regular, 12px font size, line-height 24px
+    font-weight: 400;
+    color: #000;
+    font-family: var(--font-geist);
+
+    // Mobile: 12px font size, line-height 24px, centered, nowrap
+    font-size: 12px;
+    line-height: 24px;
+    text-align: center;
+    white-space: nowrap;
+
+    @apply sm:text-sm;
+    @apply md:text-base;
+    @apply xl:text-[16px] xl:leading-6 xl:text-left;
+    @apply 2xl:text-[16px] 2xl:leading-6;
+
+    max-width: 100%;
+  }
+}

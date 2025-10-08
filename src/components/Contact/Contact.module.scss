@@ -1,0 +1,72 @@
+@reference "tailwindcss";
+
+// Contact page styles with BEM methodology
+
+.contact {
+  @apply flex flex-col items-start gap-[32px];
+  @apply px-[42px] py-[164px];
+  @apply w-full;
+  @apply text-primary-blue;
+  font-family: "Funnel Display", sans-serif;
+  font-weight: 300;
+
+  &__title {
+    @apply flex w-full flex-col justify-center;
+    @apply text-[164px] leading-[1.2];
+  }
+
+  &__subtitle {
+    @apply flex w-full flex-col justify-center;
+    @apply text-[96px] leading-[1.2];
+  }
+
+  &__link {
+    cursor: none;
+    @apply underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+    text-decoration: underline solid;
+  }
+
+  // Custom Cursor Element
+  &__customCursor {
+    @apply flex items-center justify-center;
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__cursorCircle {
+    @apply h-6 w-6;
+    display: block;
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    @apply px-[24px] py-[96px];
+
+    &__title {
+      @apply text-[80px];
+    }
+
+    &__subtitle {
+      @apply text-[48px];
+    }
+  }
+
+  @media (max-width: 480px) {
+    @apply px-[16px] py-[64px];
+
+    &__title {
+      @apply text-[56px];
+    }
+
+    &__subtitle {
+      @apply text-[32px];
+    }
+  }
+}
