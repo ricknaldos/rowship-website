@@ -5,7 +5,7 @@ export interface MainBannerContainerProps {
 
 // Presentational props interface
 export interface MainBannerUIProps {
-  headerRef: React.RefObject<HTMLDivElement>;
+  headerRef: React.RefObject<HTMLDivElement | null>;
   cursorPosition: { x: number; y: number };
   showCustomCursor: boolean;
   isOverHeader: boolean;
