@@ -6,7 +6,7 @@ export default function Partners({ className }: PartnersContainerProps) {
   const partnersData = [
     {
       name: 'Ava Labs',
-      logo: '/images/avalabs-logo.png',
+      logo: '/images/avalabs-logo.jpg',
       width: 126,
       height: 72,
     },
