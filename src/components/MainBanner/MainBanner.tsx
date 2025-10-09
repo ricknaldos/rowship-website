@@ -44,10 +44,9 @@ export default function MainBanner({ className }: MainBannerContainerProps) {
     setShowCustomCursor(false);
   };
 
-  // Handle book a call click
+  // Handle book a call click - redirect to Telegram
   const handleBookCallClick = () => {
-    console.log('Book a call clicked from banner');
-    // TODO: Implement booking functionality
+    window.open('https://t.me/DanielTKilleen', '_blank', 'noopener,noreferrer');
   };
 
   // Open cost modal
