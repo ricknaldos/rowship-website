@@ -24,10 +24,6 @@ export default function Header({ currentPage = 'home', className }: HeaderProps)
     };
   }, [isMobileMenuOpen]);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
   };

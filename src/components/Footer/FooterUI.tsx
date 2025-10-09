@@ -1,10 +1,8 @@
 "use client";
 
-import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Footer.module.scss";
-import { FooterUIProps } from "./Footer.d";
 
 export default function FooterUI() {
   return (

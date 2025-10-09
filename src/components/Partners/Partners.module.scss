@@ -67,9 +67,9 @@
     align-items: center;
     justify-content: center;
 
-    // Mobile (node 55:382-385): logos should be equal width (flex: 1) with aspect ratios
-    flex: 1;
-    height: auto;
+    // Mobile: fixed height to prevent logos from being too large
+    height: 62px;
+    width: auto;
 
     @apply sm:flex-none sm:h-12 md:h-14 lg:h-16 xl:h-[72px] 2xl:h-[72px];
   }
@@ -77,10 +77,10 @@
   &__logo {
     object-fit: contain;
 
-    // Mobile: logos scale proportionally within flex: 1 container
-    width: 100%;
-    height: auto;
-    max-width: 100%;
+    // Mobile: logos scale proportionally within fixed height container
+    height: 100%;
+    width: auto;
+    max-height: 62px;
 
     @apply sm:h-full sm:w-auto;
 

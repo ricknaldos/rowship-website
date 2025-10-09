@@ -17,13 +17,8 @@
   height: auto;
   min-height: 100vh;
 
-  // Mobile: center content vertically (no footer)
+  // Center content vertically on all screen sizes
   justify-content: center;
-
-  // Desktop: space-between (with footer)
-  @media (min-width: 1024px) {
-    justify-content: space-between;
-  }
 
   // Blue Overlay
   &__overlay {
@@ -87,7 +82,10 @@
     justify-content: space-between;
     box-sizing: border-box;
     gap: 0px;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 20;
 
     // 16px horizontal padding on mobile, 56px on desktop, 80px height on all screens
@@ -444,23 +442,29 @@
   }
 
   // Content Wrapper - responsive padding (exact Figma measurements)
-  // Node 55:251: px-[156px] py-0
+  // Node 55:366: content wrapper with 20px gap between sections on mobile
   &__content-wrapper {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 20px; // Mobile (node 55:366): 20px gap between hero, KPIs, and Partners
     position: relative;
     z-index: 2;
     width: 100%;
 
-    // Mobile (node 55:367): 12px horizontal padding
+    // Mobile (node 55:366): 12px horizontal padding
     padding-left: 12px;
     padding-right: 12px;
     padding-top: 0;
     padding-bottom: 0;
 
     @apply sm:px-6 md:px-12 lg:px-20 xl:px-[156px] 2xl:px-[156px];
+
+    // Desktop: no gap (sections have their own padding)
+    @media (min-width: 1024px) {
+      gap: 0;
+    }
   }
 
   // Hero Section - responsive padding (exact Figma measurements)
@@ -469,13 +473,19 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px; // Mobile (node 55:367): 16px gap between heading and subtitle
+    gap: 20px; // Mobile (node 55:366): 20px gap between heading and subtitle
 
-    // Mobile (node 55:367): 12px vertical padding
-    padding-top: 12px;
-    padding-bottom: 12px;
+    // Mobile: NO vertical padding on hero section itself
+    padding-top: 0;
+    padding-bottom: 0;
 
+    // Desktop: restore vertical padding and adjust gap
     @apply sm:py-5 md:py-6 xl:py-[24px] 2xl:py-[24px];
+
+    // Desktop (node 55:252): 16px gap between heading and subtitle
+    @media (min-width: 1024px) {
+      gap: 16px;
+    }
   }
 
   // Hero Heading - responsive font size (exact Figma measurements)
@@ -485,17 +495,17 @@
     font-family: var(--font-funnel-display);
     font-weight: 300;
 
-    // Mobile (node 55:368): 40px font size, line-height 1.2
-    font-size: 40px;
-    line-height: 1.2;
+    // Mobile (node 55:368): 42px font size, line-height 1.35
+    font-size: 42px;
+    line-height: 1.35;
 
     width: 100%;
 
     @apply sm:text-2xl md:text-3xl lg:text-4xl xl:text-[64px] 2xl:text-[64px];
     @apply xl:w-auto 2xl:w-[1101px];
 
-    // CRITICAL: Line-height should remain 1.2 across ALL breakpoints
-    @apply sm:leading-[1.2] md:leading-[1.2] lg:leading-[1.2] xl:leading-[1.2];
+    // CRITICAL: Line-height should remain 1.35 across ALL breakpoints (per Figma)
+    @apply sm:leading-[1.35] md:leading-[1.35] lg:leading-[1.35] xl:leading-[1.35];
 
     strong {
       font-weight: 700;
@@ -552,10 +562,14 @@
     // Hide footer on mobile (we have tab bar)
     display: none;
 
-    // Show footer on desktop
+    // Show footer on desktop - positioned at bottom
     @media (min-width: 1024px) {
       display: flex;
       height: 88px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
     }
   }
 
