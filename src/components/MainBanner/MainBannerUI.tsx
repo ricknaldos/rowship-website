@@ -156,7 +156,7 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
           </button>
         </nav>
         <div className={styles["main-banner__tab-bar-footer"]}>
-          <span>Based in Texas and NYC</span>
+          <span>Based in Texas</span>
         </div>
       </div>
 
@@ -242,8 +242,7 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
       {/* Footer */}
       <div className={styles["main-banner__footer"]}>
         <div className={styles["main-banner__footer-content"]}>
-          <p className={styles["main-banner__footer-text"]}>Based in Texas and NYC</p>
-          <p className={styles["main-banner__footer-text"]}>Terms and Conditions</p>
+          <p className={styles["main-banner__footer-text"]}>Based in Texas</p>
         </div>
       </div>
       </section>
