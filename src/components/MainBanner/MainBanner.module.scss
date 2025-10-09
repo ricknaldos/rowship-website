@@ -83,13 +83,12 @@
     position: relative;
     z-index: 20;
 
-    // Mobile (node 55:410): 16px horizontal padding, 80px height
+    // 16px horizontal padding on mobile, 56px on desktop, 80px height on all screens
     padding-left: 16px;
     padding-right: 16px;
     height: 80px;
 
     @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
-    @apply md:h-auto;
   }
 
   &__copyright {

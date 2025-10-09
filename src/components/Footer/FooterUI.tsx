@@ -60,24 +60,7 @@ export default function FooterUI() {
 
         {/* Bottom Section */}
         <div className={styles.footer__bottom}>
-          <div className={styles.footer__bottomLeft}>
-            <Link href="/terms" className={styles.footer__bottomLink}>
-              Terms & Conditions
-            </Link>
-            <span className={styles.footer__bottomDot}>•</span>
-            <Link href="/privacy" className={styles.footer__bottomLink}>
-              Privacy & Policy
-            </Link>
-          </div>
           <p className={styles.footer__bottomCenter}>Based in Texas and NYC</p>
-          <Link
-            href="https://t.me/DanielTKilleen"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.footer__bottomRight}
-          >
-            Telegram
-          </Link>
         </div>
       </div>
     </footer>

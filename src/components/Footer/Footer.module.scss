@@ -66,11 +66,10 @@
   }
 
   &__bottom {
-    @apply flex w-full items-center justify-between;
+    @apply flex w-full items-center justify-center;
     @apply px-8 py-6 lg:px-12 lg:py-7 xl:px-14 xl:py-7 2xl:px-[56px] 2xl:py-[28px];
     @apply text-sm lg:text-[15px] xl:text-[16px] 2xl:text-[16px];
     @apply leading-[24px] text-[#fcfdff];
-    @apply flex-col gap-4 lg:flex-row lg:gap-0;
     font-family: var(--font-geist);
   }
 
@@ -90,7 +89,7 @@
   }
 
   &__bottomCenter {
-    @apply flex-1 text-center font-light;
+    @apply text-center font-light;
   }
 
   &__bottomRight {

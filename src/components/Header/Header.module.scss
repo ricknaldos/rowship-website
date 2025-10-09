@@ -16,9 +16,8 @@
 
   @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
 
-  // Height: 80px on mobile (node 55:410), auto on desktop
+  // Height: 80px on all screen sizes
   height: 80px;
-  @apply md:h-auto;
 
   &__copyright {
     position: relative;

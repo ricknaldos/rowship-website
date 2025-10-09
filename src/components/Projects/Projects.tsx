@@ -82,13 +82,6 @@ export default function Projects({ className }: ProjectsContainerProps) {
       logo: "/images/projects/intentloss-logo.svg",
     },
     {
-      id: "usd-protocol",
-      name: "USD PROTOCOL",
-      category: "DeFi",
-      url: "https://usdprotocol.io",
-      logo: "/images/projects/usd-protocol-logo.svg",
-    },
-    {
       id: "percept",
       name: "percept",
       category: "AI",
