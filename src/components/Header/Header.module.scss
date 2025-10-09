@@ -30,10 +30,15 @@
     // Mobile (node 55:410): 10px font size, visible on left
     font-size: 10px;
 
-    // Show on mobile, hide on tablet, show again on desktop
+    // Show on mobile only, hide on desktop
     display: block;
 
-    @apply sm:text-[11px] xl:text-[12px] 2xl:text-[12px];
+    @apply sm:text-[11px];
+
+    // Hide on desktop (1024px and above)
+    @media (min-width: 1024px) {
+      display: none;
+    }
   }
 
   &__logo {
@@ -46,11 +51,12 @@
 
     @apply sm:right-6 md:right-10 lg:right-12;
 
+    // On desktop, position logo on the left side
     @media (min-width: 1024px) {
-      position: absolute;
-      left: 50%;
+      position: relative;
+      left: 0;
       right: auto;
-      transform: translateX(-50%);
+      transform: none;
     }
 
     svg {
