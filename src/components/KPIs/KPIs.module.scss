@@ -13,8 +13,8 @@
   padding-left: 0;
   padding-right: 0;
 
-  // Mobile (node 55:370): 12px vertical padding
-  padding-top: 12px;
+  // Mobile (node 55:370): 32px top padding, 12px bottom padding
+  padding-top: 32px;
   padding-bottom: 12px;
 
   @apply sm:py-5 md:py-6 xl:py-[24px] 2xl:py-[24px];
