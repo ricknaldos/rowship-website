@@ -7,9 +7,25 @@ import { SolutionsContainerProps } from './Solutions.d';
 export default function Solutions({ className }: SolutionsContainerProps) {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [showCustomCursor, setShowCustomCursor] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Default to true for SSR
 
+  // Detect if device is mobile on mount
   useEffect(() => {
-    setShowCustomCursor(true);
+    const checkIsMobile = () => {
+      // Check window width (< 1024px is considered mobile/tablet)
+      const isMobileWidth = window.innerWidth < 1024;
+      // Check if device has touch capability
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      setIsMobile(isMobileWidth || isTouchDevice);
+    };
+
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+
+    // Only show cursor if not mobile
+    if (!isMobile) {
+      setShowCustomCursor(true);
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       setCursorPosition({ x: e.clientX, y: e.clientY });
@@ -19,8 +35,9 @@ export default function Solutions({ className }: SolutionsContainerProps) {
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', checkIsMobile);
     };
-  }, []);
+  }, [isMobile]);
 
   // Mock data for Solutions with improved structure
   const solutionsData = {
