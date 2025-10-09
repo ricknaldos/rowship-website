@@ -18,13 +18,6 @@
   height: auto;
   min-height: 100vh;
 
-  // Add bottom padding on mobile to account for fixed tab bar (approx 140px total height)
-  padding-bottom: 140px;
-
-  @media (min-width: 1024px) {
-    padding-bottom: 0;
-  }
-
   // Blue Overlay
   &__overlay {
     @apply absolute inset-0;
