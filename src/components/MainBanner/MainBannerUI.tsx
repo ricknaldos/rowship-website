@@ -27,7 +27,6 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
       <section
         ref={ref}
         className={clsx(styles["main-banner"], className)}
-        style={{ cursor: showCustomCursor ? 'none' : 'auto' }}
         onMouseMove={onMouseMove}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}

@@ -26,6 +26,14 @@
   // Center content vertically on all screen sizes
   justify-content: center;
 
+  // Mobile: show default cursor
+  cursor: auto;
+
+  // Desktop: hide default cursor (custom cursor will be used)
+  @media (min-width: 1024px) {
+    cursor: none;
+  }
+
   // Blue Overlay
   &__overlay {
     @apply absolute inset-0;
