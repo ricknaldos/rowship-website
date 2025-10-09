@@ -11,8 +11,24 @@ export default function MainBanner({ className }: MainBannerContainerProps) {
   const [isOverHeader, setIsOverHeader] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0);
   const [isCostModalOpen, setIsCostModalOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Default to true for SSR
   const bannerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+
+  // Detect if device is mobile on mount
+  useEffect(() => {
+    const checkIsMobile = () => {
+      // Check window width (< 1024px is considered mobile/tablet)
+      const isMobileWidth = window.innerWidth < 1024;
+      // Check if device has touch capability
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      setIsMobile(isMobileWidth || isTouchDevice);
+    };
+
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+    return () => window.removeEventListener('resize', checkIsMobile);
+  }, []);
 
   // Track mouse position for custom cursor
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -86,7 +102,7 @@ export default function MainBanner({ className }: MainBannerContainerProps) {
         ref={bannerRef}
         headerRef={headerRef}
         cursorPosition={cursorPosition}
-        showCustomCursor={showCustomCursor}
+        showCustomCursor={showCustomCursor && !isMobile}
         isOverHeader={isOverHeader}
         overlayOpacity={overlayOpacity}
         onMouseMove={handleMouseMove}
