@@ -59,11 +59,17 @@
     }
 
     svg {
-      // Mobile (node 55:410): 40px width isotipo
+      // Mobile: 40px width isotipo, Desktop: 64px height
       width: 40px;
       height: auto;
 
-      @apply sm:w-14 sm:h-[52px] md:w-16 md:h-[58px] xl:w-[68px] xl:h-[62px] 2xl:w-[68px] 2xl:h-[62px];
+      @apply sm:w-14 sm:h-[52px] md:w-16 md:h-[58px];
+
+      // Desktop: 64px height
+      @media (min-width: 1024px) {
+        width: auto;
+        height: 64px;
+      }
     }
   }
 
