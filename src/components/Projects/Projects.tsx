@@ -78,14 +78,14 @@ export default function Projects({ className }: ProjectsContainerProps) {
       id: "intentloss",
       name: "intentløss",
       category: "Memes",
-      url: "https://intentloss.xyz",
+      url: "https://intentless.xyz/",
       logo: "/images/projects/intentloss-logo.svg",
     },
     {
       id: "percept",
       name: "percept",
       category: "AI",
-      url: "https://percept.ai",
+      url: "https://percept.xyz/",
       logo: "/images/projects/percept-logo.svg",
     },
   ];

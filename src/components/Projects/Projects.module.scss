@@ -63,13 +63,14 @@
   // Table Header
   &__tableHeader {
     @apply grid w-full;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr 1fr 1fr;
     @apply gap-[16px];
-    @apply md:grid-cols-[2fr_1fr_auto] md:gap-[24px];
+    @apply md:gap-[24px];
     @apply py-[16px];
     @apply border-b border-primary-blue/20;
     padding-left: 24px;
     padding-right: 24px;
+    align-items: center;
   }
 
   &__tableHeaderCell {
@@ -83,6 +84,7 @@
 
     &:nth-child(2) {
       @apply text-center;
+      text-align: center !important;
     }
 
     &:last-child {
@@ -99,9 +101,9 @@
   // Table Row
   &__tableRow {
     @apply grid w-full;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr 1fr 1fr;
     @apply gap-[16px];
-    @apply md:grid-cols-[2fr_1fr_auto] md:gap-[24px];
+    @apply md:gap-[24px];
     padding-top: 20px;
     padding-bottom: 20px;
     padding-left: 24px;
@@ -111,6 +113,7 @@
     cursor: none;
     text-decoration: none;
     color: inherit;
+    align-items: center;
 
     &:hover {
       @apply bg-primary-blue;
@@ -134,8 +137,13 @@
   &__tableCell {
     @apply flex items-center;
 
+    &:first-child {
+      @apply justify-start;
+    }
+
     &:nth-child(2) {
       @apply justify-center;
+      justify-content: center !important;
     }
 
     &:last-child {
@@ -173,6 +181,8 @@
     @apply text-primary-blue/70;
     @apply text-center;
     font-weight: 400;
+    text-align: center !important;
+    width: 100%;
   }
 
   // Project Link

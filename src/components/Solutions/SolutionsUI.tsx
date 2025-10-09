@@ -63,7 +63,7 @@ export default function SolutionsUI({
       {/* CTA Section */}
       <div className={styles.solutions__cta}>
         <Link
-          href="https://calendly.com/daniel-rowship/30min"
+          href="https://t.me/DanielTKilleen"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.solutions__ctaButton}
