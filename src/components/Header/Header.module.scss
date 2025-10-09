@@ -4,7 +4,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   box-sizing: border-box;
   gap: 0px;
   position: relative;
@@ -22,9 +22,8 @@
   // Mobile: subtle bottom border
   border-bottom: 1px solid rgba(8, 23, 198, 0.1);
 
-  // Desktop: space-between layout, no border
+  // Desktop: no border
   @media (min-width: 1024px) {
-    justify-content: space-between;
     border-bottom: none;
   }
 
@@ -34,20 +33,11 @@
   }
 
   &__logo {
-    // Mobile: centered (relative positioning)
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-
-    // Desktop: position on the left
-    @media (min-width: 1024px) {
-      position: relative;
-      left: 0;
-      right: auto;
-      transform: none;
-    }
 
     svg {
       // Mobile: 40px width isotipo, Desktop: 64px height
@@ -61,6 +51,21 @@
         width: auto;
         height: 64px;
       }
+    }
+  }
+
+  &__mobileLink {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0817c6;
+    font-family: var(--font-geist);
+    text-decoration: none;
+
+    // Hide on desktop
+    @media (min-width: 1024px) {
+      display: none;
     }
   }
 

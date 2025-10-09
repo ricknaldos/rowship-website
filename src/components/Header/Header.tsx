@@ -46,7 +46,7 @@ export default function Header({ currentPage = 'home', className }: HeaderProps)
       <header className={clsx(styles.header, className)}>
         <p className={styles.header__copyright}>© 2025 Rowship inc.</p>
 
-        {/* Centered Logo */}
+        {/* Logo */}
         <Link href="/" className={styles.header__logo}>
           <svg width="68" height="62" viewBox="0 0 68 62" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="18.7471" height="5.33366" transform="matrix(-0.999307 -0.0372209 0.0372628 -0.999305 33.9663 30.5679)" fill="#0817c6"/>
@@ -67,6 +67,11 @@ export default function Header({ currentPage = 'home', className }: HeaderProps)
               </linearGradient>
             </defs>
           </svg>
+        </Link>
+
+        {/* Mobile Telegram Link */}
+        <Link href="https://t.me/DanielTKilleen" target="_blank" rel="noopener noreferrer" className={styles.header__mobileLink}>
+          Telegram
         </Link>
 
         {/* Desktop Navigation */}
