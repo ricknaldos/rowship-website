@@ -144,18 +144,17 @@
     justify-content: flex-end;
     box-sizing: border-box;
 
-    // Figma node 55:250 specifies gap-[32px] between nav groups
+    // Gap between nav items in single line
     @apply gap-4 sm:gap-6 md:gap-7 xl:gap-[32px] 2xl:gap-[32px];
     // Figma node 55:250 specifies py-[20px]
     @apply py-3 sm:py-4 xl:py-[20px] 2xl:py-[20px];
 
-    // Figma node 55:250 specifies width of 688.885px at 1920px
     width: auto;
-    @apply xl:w-auto 2xl:w-[688.885px];
 
     // Show navigation on desktop (1024px and above)
     @media (min-width: 1024px) {
       display: flex !important;
+      flex-direction: row;
     }
   }
 
@@ -167,9 +166,11 @@
     // Figma node 55:250 nav groups specify gap-[16px]
     @apply gap-2 sm:gap-3 xl:gap-[16px] 2xl:gap-[16px];
 
-    // Contact section should align to top
-    &:last-child {
-      align-self: flex-start;
+    // On desktop, make nav items horizontal
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
     }
 
     p {
