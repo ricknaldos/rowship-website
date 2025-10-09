@@ -60,7 +60,7 @@ export default function FooterUI() {
 
         {/* Bottom Section */}
         <div className={styles.footer__bottom}>
-          <p className={styles.footer__bottomCenter}>Based in Texas and NYC</p>
+          <p className={styles.footer__bottomCenter}>Based in Texas</p>
         </div>
       </div>
     </footer>
