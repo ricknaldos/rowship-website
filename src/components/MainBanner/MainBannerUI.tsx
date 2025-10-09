@@ -167,6 +167,10 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
           </button>
         </nav>
         <div className={styles["main-banner__tab-bar-footer"]}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '4px' }}>
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+            <circle cx="12" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+          </svg>
           <span>Based in Texas and NYC</span>
         </div>
       </div>
@@ -253,7 +257,13 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
       {/* Footer */}
       <div className={styles["main-banner__footer"]}>
         <div className={styles["main-banner__footer-content"]}>
-          <p className={styles["main-banner__footer-text"]}>Based in Texas</p>
+          <p className={styles["main-banner__footer-text"]}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '4px', display: 'inline-block', verticalAlign: 'middle' }}>
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+              <circle cx="12" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+            </svg>
+            Based in Texas and NYC
+          </p>
         </div>
       </div>
       </section>
