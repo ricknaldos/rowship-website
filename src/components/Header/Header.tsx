@@ -92,9 +92,9 @@ export default function Header({ currentPage = 'home', className }: HeaderProps)
             <p onClick={openCostModal}>Cost</p>
           </div>
           <div className={styles.header__navGroup}>
-            <Link href="/contact">
-              <p className={clsx({ [styles['header__navItem--active']]: currentPage === 'contact' })}>
-                Contact
+            <Link href="https://t.me/DanielTKilleen" target="_blank" rel="noopener noreferrer">
+              <p>
+                Telegram
               </p>
             </Link>
           </div>

@@ -76,8 +76,8 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
             <p onClick={onCostClick}>Cost</p>
           </div>
           <div className={styles["main-banner__nav-group"]}>
-            <Link href="/contact">
-              <p>Contact</p>
+            <Link href="https://t.me/DanielTKilleen" target="_blank" rel="noopener noreferrer">
+              <p>Telegram</p>
             </Link>
           </div>
         </div>
