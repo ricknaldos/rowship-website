@@ -4,7 +4,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   box-sizing: border-box;
   gap: 0px;
   position: relative;
@@ -19,38 +19,29 @@
   // Height: 80px on all screen sizes
   height: 80px;
 
+  // Mobile: subtle bottom border
+  border-bottom: 1px solid rgba(8, 23, 198, 0.1);
+
+  // Desktop: space-between layout, no border
+  @media (min-width: 1024px) {
+    justify-content: space-between;
+    border-bottom: none;
+  }
+
   &__copyright {
-    position: relative;
-    line-height: 24px;
-    font-weight: 300;
-    color: #0817c6;
-    font-family: var(--font-geist);
-
-    // Mobile (node 55:410): 10px font size, visible on left
-    font-size: 10px;
-
-    // Show on mobile only, hide on desktop
-    display: block;
-
-    @apply sm:text-[11px];
-
-    // Hide on desktop (1024px and above)
-    @media (min-width: 1024px) {
-      display: none;
-    }
+    // Hide copyright on all screen sizes
+    display: none;
   }
 
   &__logo {
-    position: absolute;
-    right: 16px;
+    // Mobile: centered (relative positioning)
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
 
-    @apply sm:right-6 md:right-10 lg:right-12;
-
-    // On desktop, position logo on the left side
+    // Desktop: position on the left
     @media (min-width: 1024px) {
       position: relative;
       left: 0;
