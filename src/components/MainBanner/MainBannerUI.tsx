@@ -60,6 +60,11 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
           </svg>
         </div>
 
+        {/* Mobile Telegram Link */}
+        <Link href="https://t.me/DanielTKilleen" target="_blank" rel="noopener noreferrer" className={styles["main-banner__mobile-link"]}>
+          Telegram
+        </Link>
+
         <div className={styles["main-banner__nav"]}>
           <div className={styles["main-banner__nav-group"]}>
             <Link href="/solutions">

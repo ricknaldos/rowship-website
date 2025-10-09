@@ -113,20 +113,11 @@
   }
 
   &__logo {
-    // Mobile: centered (relative positioning)
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-
-    // Desktop: position on the left
-    @media (min-width: 1024px) {
-      position: relative;
-      left: 0;
-      right: auto;
-      transform: none;
-    }
 
     svg {
       // Mobile: 40px width isotipo, Desktop: 64px height
@@ -140,6 +131,21 @@
         width: auto;
         height: 64px;
       }
+    }
+  }
+
+  &__mobile-link {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0817c6;
+    font-family: var(--font-geist);
+    text-decoration: none;
+
+    // Hide on desktop
+    @media (min-width: 1024px) {
+      display: none;
     }
   }
 
