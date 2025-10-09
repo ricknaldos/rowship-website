@@ -7,20 +7,20 @@ export default function Partners({ className }: PartnersContainerProps) {
     {
       name: 'Ava Labs',
       logo: '/images/avalabs-logo.jpg',
-      width: 140,
-      height: 124,
+      width: 68,
+      height: 62,
     },
     {
       name: 'Capital One',
       logo: '/images/capitalone-logo.png',
-      width: 144,
-      height: 72,
+      width: 105,
+      height: 56,
     },
     {
       name: 'Wayfair',
       logo: '/images/wayfair-logo.png',
-      width: 145,
-      height: 72,
+      width: 157,
+      height: 76,
     },
   ];
 
