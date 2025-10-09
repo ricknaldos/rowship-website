@@ -84,7 +84,7 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     box-sizing: border-box;
     gap: 0px;
     position: relative;
@@ -100,9 +100,8 @@
     // Mobile: subtle bottom border
     border-bottom: 1px solid rgba(8, 23, 198, 0.1);
 
-    // Desktop: space-between layout, no border
+    // Desktop: no border
     @media (min-width: 1024px) {
-      justify-content: space-between;
       border-bottom: none;
     }
   }
