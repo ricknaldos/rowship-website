@@ -18,6 +18,13 @@
   height: auto;
   min-height: 100vh;
 
+  // Add bottom padding on mobile to account for fixed tab bar (approx 140px total height)
+  padding-bottom: 140px;
+
+  @media (min-width: 1024px) {
+    padding-bottom: 0;
+  }
+
   // Blue Overlay
   &__overlay {
     @apply absolute inset-0;
@@ -43,7 +50,12 @@
     cursor: none;
 
     // Hide custom cursor on mobile and tablet (touch devices)
-    @apply hidden lg:flex;
+    // IMPORTANT: Must be display: none on mobile, not just hidden
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
 
     &--small {
       pointer-events: none;
