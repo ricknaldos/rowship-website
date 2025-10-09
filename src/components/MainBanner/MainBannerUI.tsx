@@ -167,7 +167,7 @@ const MainBannerUI = forwardRef<HTMLElement, MainBannerUIProps>(
           </button>
         </nav>
         <div className={styles["main-banner__tab-bar-footer"]}>
-          <span>Based in Texas</span>
+          <span>Based in Texas and NYC</span>
         </div>
       </div>
 
