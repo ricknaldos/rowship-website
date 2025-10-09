@@ -1,11 +1,12 @@
 // Partners Section
-// Matching Figma node 55:343 (Built by the team that worked on)
+// Matching Figma node 55:380 (Built by the team that worked on - mobile)
 // Fully responsive from mobile (320px) to 1920px
 .partners {
-  // Mobile-first responsive layout
+  // Mobile-first responsive layout (node 55:380)
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   width: 100%;
   flex-shrink: 0;
 
@@ -29,6 +30,7 @@
     color: #0817c6;
     font-weight: 400;
     font-family: var(--font-funnel-display);
+    margin: 0;
 
     // Mobile: 16px font size, line-height 1.35
     font-size: 16px;
@@ -48,10 +50,10 @@
     position: relative;
     width: 100%;
 
-    // Mobile (node 55:382-385): flex layout, no wrap, gap-[16px]
+    // Mobile (node 55:382): flex layout, no wrap, gap-[16px]
     flex-wrap: nowrap;
 
-    // Mobile: 16px gap between logos
+    // Mobile (node 55:382): 16px gap between logos
     gap: 16px;
 
     @apply sm:gap-6 md:gap-8 lg:gap-10 xl:gap-[56px] 2xl:gap-[56px];
@@ -62,14 +64,17 @@
 
   &__logoContainer {
     position: relative;
-    flex-shrink: 0;
+    flex-shrink: 1;
     display: flex;
     align-items: center;
     justify-content: center;
 
-    // Mobile: fixed height to prevent logos from being too large
+    // Mobile (node 55:383-385): variable widths (70px, 144px, 145px), fixed 72px height
+    // Using flexible basis to allow logos to scale down if needed
+    flex-basis: 0;
+    flex-grow: 1;
+    min-width: 0;
     height: 62px;
-    width: auto;
 
     @apply sm:flex-none sm:h-12 md:h-14 lg:h-16 xl:h-[72px] 2xl:h-[72px];
   }
@@ -79,7 +84,7 @@
 
     // Mobile: logos scale proportionally within fixed height container
     height: 100%;
-    width: auto;
+    width: 100%;
     max-height: 62px;
 
     @apply sm:h-full sm:w-auto;

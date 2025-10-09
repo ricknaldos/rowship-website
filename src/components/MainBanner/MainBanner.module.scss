@@ -13,9 +13,15 @@
   align-items: flex-start;
   gap: 0px;
 
-  // Auto height to adapt to content
-  height: auto;
-  min-height: 100vh;
+  // Mobile: fit content to viewport height (100dvh for dynamic viewport)
+  height: 100dvh;
+  min-height: 100dvh;
+
+  // Desktop: auto height with min 100vh
+  @media (min-width: 1024px) {
+    height: auto;
+    min-height: 100vh;
+  }
 
   // Center content vertically on all screen sizes
   justify-content: center;
@@ -82,11 +88,8 @@
     justify-content: space-between;
     box-sizing: border-box;
     gap: 0px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
     z-index: 20;
+    background-color: #fff;
 
     // 16px horizontal padding on mobile, 56px on desktop, 80px height on all screens
     padding-left: 16px;
@@ -95,11 +98,16 @@
 
     @apply sm:px-6 md:px-10 lg:px-12 xl:px-[56px] 2xl:px-[56px];
 
-    // Mobile: subtle bottom border
+    // Mobile: fixed position at top with border
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     border-bottom: 1px solid rgba(8, 23, 198, 0.1);
 
-    // Desktop: no border
+    // Desktop: absolute positioning, no border
     @media (min-width: 1024px) {
+      position: absolute;
       border-bottom: none;
     }
   }
@@ -442,44 +450,71 @@
   }
 
   // Content Wrapper - responsive padding (exact Figma measurements)
-  // Node 55:366: content wrapper with 20px gap between sections on mobile
+  // Node 55:366: content wrapper fitting between header (80px) and tab bar (~110px)
   &__content-wrapper {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px; // Mobile (node 55:366): 20px gap between hero, KPIs, and Partners
-    position: relative;
+    position: absolute;
     z-index: 2;
     width: 100%;
 
-    // Mobile (node 55:366): 12px horizontal padding
-    padding-left: 12px;
-    padding-right: 12px;
-    padding-top: 0;
-    padding-bottom: 0;
+    // Position exactly between header and footer
+    top: 80px;
+    bottom: 124px;
+    left: 0;
+    right: 0;
+
+    // Mobile (node 55:366): 64px vertical padding, 12px horizontal padding
+    padding: 64px 12px;
+
+    // Reduced padding for very small screens (e.g., 375x667)
+    @media (max-width: 390px) and (max-height: 680px) {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    // Allow scroll if content is too tall
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    // Use space-between to distribute content evenly
+    justify-content: space-between;
+    gap: 0;
 
     @apply sm:px-6 md:px-12 lg:px-20 xl:px-[156px] 2xl:px-[156px];
 
-    // Desktop: no gap (sections have their own padding)
+    // Desktop: no constraints on height, centered content
     @media (min-width: 1024px) {
+      position: relative;
+      top: auto;
+      bottom: auto;
+      padding-top: 0;
+      padding-bottom: 0;
+      overflow: visible;
+      justify-content: center;
       gap: 0;
     }
   }
 
   // Hero Section - responsive padding (exact Figma measurements)
+  // Node 150:505: gap-[24px] between heading and subtitle on mobile
   &__hero {
     align-self: stretch;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px; // Mobile (node 55:366): 20px gap between heading and subtitle
+    flex-shrink: 0;
+
+    // Mobile (node 150:505): 24px gap between heading and subtitle
+    gap: 24px;
 
     // Mobile: NO vertical padding on hero section itself
     padding-top: 0;
     padding-bottom: 0;
 
-    // Desktop: restore vertical padding and adjust gap
+    // Desktop: restore vertical padding
     @apply sm:py-5 md:py-6 xl:py-[24px] 2xl:py-[24px];
 
     // Desktop (node 55:252): 16px gap between heading and subtitle
@@ -500,6 +535,7 @@
     line-height: 1.35;
 
     width: 100%;
+    margin: 0;
 
     @apply sm:text-2xl md:text-3xl lg:text-4xl xl:text-[64px] 2xl:text-[64px];
     @apply xl:w-auto 2xl:w-[1101px];
@@ -530,6 +566,7 @@
     // Mobile (node 55:369): 16px font size, line-height 1.35
     font-size: 16px;
     line-height: 1.35;
+    margin: 0;
 
     @apply sm:text-sm md:text-base lg:text-lg xl:text-[20px] 2xl:text-[20px];
   }
@@ -540,6 +577,11 @@
     width: 100%;
     position: relative;
     z-index: 2;
+    flex-shrink: 1;
+
+    @media (min-width: 1024px) {
+      flex-shrink: 0;
+    }
   }
 
   // Partners Section - no padding here, handled by Partners component
@@ -548,6 +590,11 @@
     width: 100%;
     position: relative;
     z-index: 2;
+    flex-shrink: 1;
+
+    @media (min-width: 1024px) {
+      flex-shrink: 0;
+    }
   }
 
   // Footer - responsive width and padding (exact Figma measurements)
