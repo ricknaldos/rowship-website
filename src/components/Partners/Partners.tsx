@@ -7,8 +7,8 @@ export default function Partners({ className }: PartnersContainerProps) {
     {
       name: 'Ava Labs',
       logo: '/images/avalabs-logo.jpg',
-      width: 126,
-      height: 72,
+      width: 140,
+      height: 124,
     },
     {
       name: 'Capital One',
